@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #e5f7f2;
+  color: #231d54;
+  font-family: "Roboto Slab", serif;
+}
+
+body {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  padding-left: 2rem;
+}
+
+main {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  margin: 0 auto;
+  width: min(1100px, calc(100vw - 3rem));
+  padding: 2rem 1rem;
+}
+
+p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.static-word {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.word-wrap {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  color: #009089;
+  line-height: 1;
+  margin: 0 0.25em;
+}
+
+.sizer-word {
+  visibility: hidden;
+  white-space: nowrap;
+  display: inline-block;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.swap-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  line-height: 1;
+  will-change: transform, opacity;
+}
+
+.current {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+.incoming {
+  transform: translateY(-100%);
+  opacity: 0;
+}
